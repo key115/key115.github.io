@@ -15,13 +15,42 @@
   <a class="skip" href="#main">本文へ移動</a>
   <header class="site-header wrap"><a class="brand" href="./"><img src="assets/appicon.webp" width="40" height="40" alt=""><span>ひきよせゾンビ</span></a><nav aria-label="メインナビゲーション"><a href="./#play">遊び方</a><a href="support.html">サポート</a></nav></header>
   <main class="document" id="main">
-    <h1>プライバシーポリシー</h1><p class="date">制定：2026年11月15日 ／ 最終更新：2026年11月18日</p>
+    <h1>プライバシーポリシー</h1><p class="date">制定：2026年11月15日 ／ 最終更新：2026年12月12日</p>
     <p class="lead">ゲームの記録は端末内に。<br>広告SDKの取り扱いも、ここに明記します。</p>
     <p>Kei Oikawa（以下「開発者」）は、iPhoneアプリ「ひきよせゾンビ」と、その紹介・サポートサイトにおける情報の取り扱いを次のとおり定めます。</p>
     <section><h2>1. ゲームの記録</h2><p>最高の夜（到達段階）と最多の成仏数などのゲーム記録、広告の表示間隔を管理する情報は、端末内に保存します。開発者の独自サーバーへこれらのゲーム記録を送信する機能はありません。アカウント登録や、アプリ独自のクラウド同期はありません。</p><p>以下に記載する広告SDKによる処理は、この端末内保存とは別です。</p></section>
-    <section><h2>2. 広告とGoogle AdMob</h2><p>広告表示にGoogle AdMob（Google Mobile Ads SDK）を使用します。Googleは、広告の配信・計測、不正防止、SDKの診断や改善などのため、次の情報を収集・処理する場合があります。</p>
-      <div class="table-wrap" role="region" aria-label="広告SDKの情報の種類と用途" tabindex="0"><table><thead><tr><th scope="col">情報の種類</th><th scope="col">例・目的</th></tr></thead><tbody><tr><td>おおよその位置情報</td><td>IPアドレスから推定される地域など。第三者広告に使用します。</td></tr><tr><td>端末の識別子</td><td>アプリや開発者に限定された識別子など。第三者広告と分析に使用します。</td></tr><tr><td>製品の操作・広告データ</td><td>アプリや広告への操作、表示された広告など。第三者広告と分析に使用します。</td></tr><tr><td>クラッシュデータ</td><td>障害に関する情報。診断・分析に使用します。</td></tr><tr><td>パフォーマンスデータ</td><td>起動時間や応答性など。第三者広告と分析に使用し、ユーザに関連付けられる場合があります。</td></tr></tbody></table></div>
-      <p>正確なGPS位置情報へのアクセスは要求しません。App Tracking Transparency（ATT）の許可は求めず、IDFA（広告識別子）を取得しません。これらは、広告SDKによる上記データの収集が一切ないという意味ではありません。</p><p>データが処理される国・保管期間・共有先・利用者の選択肢など、Googleによる取り扱いは<a href="https://policies.google.com/privacy?hl=ja">Googleプライバシーポリシー</a>および<a href="https://policies.google.com/technologies/partner-sites?hl=ja">Googleのサービスを使用するサイトやアプリから収集した情報の使用</a>をご確認ください。技術的な説明は<a href="https://developers.google.com/admob/ios/privacy/data-disclosure?hl=ja">AdMobのデータ開示資料</a>にあります。</p></section>
+    <section>
+      <h2>2. 広告とGoogle AdMob</h2>
+      <p>このアプリはGoogle AdMobで広告を配信します。起動時に広告の準備を始めるため、結果画面を開く前にもGoogleの広告SDKが通信することがあります。</p>
+      <p>Googleは広告の配信や効果測定、SDKの改善のために、次の情報を収集する場合があります。配信や計測に必要な情報は、広告の入札に参加する事業者と共有されることがあります。</p>
+
+      <h3>利用者との関連付け</h3>
+      <p>次の5種類は、第三者の広告配信と分析に使われる場合があります。アカウント登録がなくても、端末の識別子などを通じてユーザに関連付けられることがあります。</p>
+      <div class="table-wrap" role="region" aria-label="広告配信と分析に使われる情報" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">情報の種類</th><th scope="col">具体例</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">おおよその位置情報</th><td>IPアドレスから推定した地域</td></tr>
+            <tr><th scope="row">デバイスID</th><td>アプリや開発者の範囲で使われる識別子</td></tr>
+            <tr><th scope="row">製品の操作</th><td>アプリの起動や広告のタップ</td></tr>
+            <tr><th scope="row">広告データ</th><td>表示された広告の情報</td></tr>
+            <tr><th scope="row">パフォーマンスデータ</th><td>起動時間や応答の遅れ、消費電力</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>診断に関する情報</h3>
+      <p>Googleの広告SDKは、次の2種類をユーザに関連付けないデータとして申告しています。</p>
+      <ul>
+        <li><strong>クラッシュデータ</strong>　アプリが予期せず終了した際の記録を障害の分析に使います。</li>
+        <li><strong>その他の診断データ</strong>　SDKの動作に関する技術情報を第三者の広告配信や分析に使う場合があります。</li>
+      </ul>
+
+      <h3>広告の識別子と設定</h3>
+      <p>アプリは正確な位置情報へのアクセスを求めません。他社のアプリやサイトをまたぐトラッキングの許可（ATT）は求めず、Appleの広告識別子（IDFA）は取得しません。</p>
+      <p>AdMobでは、同じ開発者のアプリ内で使われる「自社ID」を有効にしています。自社IDを使って関心に合う広告が表示される場合があります。広告内の設定から、このIDを使った広告のパーソナライズを無効にできます。</p>
+      <p>詳しくはGoogleの<a href="https://support.google.com/admob/answer/14199649?hl=ja">自社IDの説明</a>と<a href="https://developers.google.com/admob/ios/privacy/data-disclosure?hl=ja">AdMobのデータ開示資料</a>をご覧ください。処理する国や保管期間、共有先については<a href="https://policies.google.com/privacy?hl=ja">Googleプライバシーポリシー</a>と<a href="https://policies.google.com/technologies/partner-sites?hl=ja">Googleのサービスを使用するサイトやアプリから収集した情報の使用</a>をご確認ください。</p>
+    </section>
     <section><h2>3. お問い合わせ</h2><p>メールでお問い合わせいただいた場合、メールアドレス、本文、任意で送られた画像や端末情報を、調査・返信・不具合の改善に利用します。お問い合わせの対応に必要な期間保持し、その後は不要な情報を削除します。削除のご希望は下記の連絡先へお知らせください。法令上の保存義務や、不正防止・紛争対応のため必要な場合を除き対応します。</p></section>
     <section><h2>4. 紹介サイトの閲覧</h2><p><code>/hikiyose-zombie/</code>配下の紹介・サポート・プライバシーの3ページには、開発者によるアクセス解析タグ、広告タグ、独自のCookieを設置していません。サイトはGitHub Pagesで配信しています。GitHubがサービスの提供や安全性確保のために処理するアクセス情報については、<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHubのプライバシーステートメント</a>をご確認ください。</p><p>「ほかのアプリ」から移動するkey115のトップページや、リンク先のサイトは別のページです。トップページなどでのアクセス解析については<a href="../privacy.html">共通サイトのプライバシーポリシー</a>をご覧ください。</p></section>
     <section><h2>5. データの削除</h2><p>端末内のアプリデータは、iPhoneの設定からアプリを削除すると削除されます。「Appを取り除く」はデータを保持します。OSやiCloudのバックアップは、それぞれの設定で管理してください。Googleが処理する情報、GitHubのアクセス情報は、各社の方針や手続きに従います。</p></section>
