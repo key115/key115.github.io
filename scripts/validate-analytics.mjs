@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -18,6 +19,87 @@ function htmlPages(directory, skip = excluded) {
 // excluded from the general analytics-loader inventory.
 const sharebarPages = htmlPages(path.join(root, 'sharebar'), new Set());
 const pages = [...new Set([...htmlPages(root), ...sharebarPages])];
+// #2361, #2363: either site may be absent. Only these exact paths can
+// omit the loader, and their landing pages have different reviewed scripts.
+const untrackedSites = [
+  {
+    folder: 'munyutto-manin-densha',
+    cta: '<script defer src="assets/site.js"></script>',
+    sha256: 'c3a3f9151d9cb1c699925a94b88f9da5f07d15707dd3d016fcd14d916b9a4c15'
+  },
+  {
+    folder: 'hikiyose-zombie',
+    cta: '<script src="assets/site.js" defer></script>',
+    sha256: '1ab44f77963c7789ba795ec9a2346be99f55e8f043b4b5a86b591bb47190ee2e'
+  }
+];
+const untrackedPages = new Map();
+for (const site of untrackedSites) {
+  const directory = path.join(root, site.folder);
+  const info = fs.lstatSync(directory, { throwIfNoEntry: false });
+  if (!info) continue;
+  assert.ok(info.isDirectory(), `${directory}: linked or invalid directory`);
+  for (const name of ['index.html', 'support.html', 'privacy.html']) {
+    const file = path.join(directory, name);
+    assert.ok(pages.includes(file), `${file}: required untracked page missing`);
+    untrackedPages.set(file, { site, name });
+  }
+  if (site.folder === 'hikiyose-zombie') {
+    for (const file of htmlPages(directory, new Set())) {
+      assert.ok(untrackedPages.has(file), `${file}: unexpected PRJ-031 page`);
+    }
+  }
+}
+// As in PRJ-036's check_site.py, assume a stable checkout and bound the read
+// itself, even if the file grows after fstat.
+function readUntracked(file) {
+  const limit = 64 * 1024;
+  const parent = path.dirname(file);
+  assert.ok(fs.lstatSync(parent).isDirectory(), `${parent}: linked or invalid directory`);
+  assert.ok(fs.lstatSync(file).isFile(), `${file}: not a regular file`);
+  const { O_RDONLY, O_NOFOLLOW, O_NONBLOCK } = fs.constants;
+  const fd = fs.openSync(file, O_RDONLY | O_NOFOLLOW | O_NONBLOCK);
+  try {
+    const info = fs.fstatSync(fd);
+    assert.ok(info.isFile(), `${file}: not a regular file`);
+    assert.ok(info.size <= limit, `${file}: exceeds ${limit} bytes`);
+    const data = Buffer.alloc(limit + 1);
+    let size = 0;
+    while (size < data.length) {
+      const count = fs.readSync(fd, data, size, data.length - size, null);
+      if (!count) break;
+      size += count;
+    }
+    assert.ok(size <= limit, `${file}: exceeds ${limit} bytes`);
+    return data.subarray(0, size);
+  } finally {
+    fs.closeSync(fd);
+  }
+}
+
+function checkUntracked(html, file, { site, name }) {
+  assert.ok(!/googletagmanager|google-analytics|analytics\.google|gtag|dataLayer|analytics\.js|G-C7RWHHPVL6/i.test(html),
+    `${file}: analytics forbidden`);
+  const active = html.replace(/<!--[\s\S]*?-->/g, '');
+  if (site.folder === 'hikiyose-zombie') {
+    // PRJ-031 requires this exact self-reference. No other remote link resource is allowed.
+    const url = 'https://key115.github.io/hikiyose-zombie/' + (name === 'index.html' ? '' : name);
+    const canonical = `<link rel="canonical" href="${url}">`;
+    assert.ok(active.includes(canonical), `${file}: missing canonical link`);
+    html = html.replace(canonical, '');
+  }
+  if (name === 'index.html') {
+    assert.ok(active.includes(site.cta), `${file}: missing CTA script`);
+    html = html.replace(site.cta, '');
+    const script = path.join(root, site.folder, 'assets/site.js');
+    assert.equal(createHash('sha256').update(readUntracked(script)).digest('hex'),
+      site.sha256, `${script}: unexpected CTA code`);
+  }
+  assert.ok(!/<(?:script|base|iframe|object|embed|style)\b|\b(?:on\w+|ping|srcset|style)\s*=|javascript\s*:/i.test(html),
+    `${file}: unexpected active content`);
+  assert.ok(!/\bsrc\s*=\s*(?!["']assets\/[\w.-]+["'])\S|<link\b[^>]*\bhref\s*=\s*["']?(?:https?:)?\/\//i.test(html),
+    `${file}: unexpected resource`);
+}
 const CSP_SITE = "default-src 'none'; script-src 'self' https://www.googletagmanager.com; worker-src 'self'; child-src 'self'; style-src 'self'; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; base-uri 'none'; form-action 'none'";
 const CSP_RECEIVER = "default-src 'none'; script-src 'self'; worker-src 'self'; child-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'";
 const receiver = path.join(root, 'sharebar/s.html');
@@ -63,10 +145,15 @@ function checkDirectAnalytics(html, file) {
   }
 }
 for (const file of pages) {
-  const html = fs.readFileSync(file, 'utf8');
+  const untracked = untrackedPages.get(file);
+  const html = untracked ? readUntracked(file).toString('utf8') : fs.readFileSync(file, 'utf8');
   checkDirectAnalytics(html, file);
   const scripts = [...html.matchAll(/<script\b[^>]*\bsrc="([^"]*analytics\.js)"[^>]*>/g)];
   assert.ok(!otherGoogle.test(html), `${file}: loads another Google resource`);
+  if (untracked) {
+    checkUntracked(html, file, untracked);
+    continue;
+  }
   if (file === receiver) {
     assert.equal(scripts.length, 0, `${file}: receiver must have zero loaders`);
     assert.ok(!/googletagmanager|google-analytics|analytics\.google|gtag|dataLayer|analytics\.js/i.test(html),
@@ -243,6 +330,8 @@ for (const folder of Object.keys(groups)) {
 }
 const websitePolicy = fs.readFileSync(path.join(root, 'privacy.html'), 'utf8');
 for (const sentence of [
+  '「ひきよせゾンビ」と「むにゅっと満員電車」の紹介・サポート・プライバシーページでは、アクセス解析を行いません。',
+  'The landing, support and privacy pages for ひきよせゾンビ (/hikiyose-zombie/) and むにゅっと満員電車 (/munyutto-manin-densha/) do not use analytics.',
   'GA4はブラウザを識別するためCookieを使用します（EU・EEA・英国からの閲覧は下記のとおり）。',
   'ブラウザのタイムゾーンがヨーロッパか、ヨーロッパの外にあるEU・EEAの地域（カナリア諸島・キプロス・フランスの海外県など）の場合、このサイトはGoogleのタグを読み込まず、Googleへは何も送信しません。',
   'タイムゾーンがそれ以外でも、GoogleがEU・EEA・英国からの閲覧と判定した場合、GA4はCookieを読み書きしません。',
@@ -266,4 +355,9 @@ for (const [locale, html] of Object.entries(translations)) {
 }
 // ClipRecall's LP/guide source lives in CommandDesk (PRJ-011 output/site/landing, #1673).
 assert.ok(!fs.existsSync(path.join(root, 'cliprecall/source')), 'cliprecall/source must not be published');
+for (const { folder } of untrackedSites) {
+  if (untrackedPages.has(path.join(root, folder, 'index.html'))) {
+    console.log(`Verified 3 untracked pages under /${folder}/.`);
+  }
+}
 console.log(`PASS: ${pages.length} public pages; all 7 site groups; no other Google resources; EU/EEA/UK layer 1 (time zone) and layer 2 (regional consent defaults before gtag.js); Sharebar receiver and share fragments untracked; sanitized URLs and App Store clicks; no duplicate/local tracking; disclosures in all locales; Sharebar CSP; ClipRecall source not published.`);

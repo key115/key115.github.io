@@ -6,8 +6,19 @@ Apps — landing / privacy / support pages
 - GA4 account: `key115`; property: `key115 websites` (`557286301`).
 - One web stream for `https://key115.github.io` (`16039657833`).
 - Measurement ID: `G-C7RWHHPVL6`, maintained in `assets/analytics.js`.
-- All public HTML pages include that shared script. Asset-rendering HTML and
-  unpublished source files are excluded. ClipRecall's LP and guide are generated from CommandDesk (PRJ-011 `output/site/landing/`) with the same loader.
+- Public pages use the shared script except for the untracked pages below.
+  Asset-rendering HTML and unpublished source files are excluded. ClipRecall's
+  LP and guide are generated from CommandDesk (PRJ-011 `output/site/landing/`) with the same loader.
+- When `/hikiyose-zombie/` or `/munyutto-manin-densha/` is present, the
+  validator requires `index.html`, `support.html` and `privacy.html` in that
+  directory and forbids analytics on all three pages. Only the landing page
+  loads a script. The validator checks each site's local `assets/site.js`
+  against its own checksum.
+  - `/hikiyose-zombie/` has a live App Store link. The three pages must use
+    their own canonical URLs. Additional HTML files are prohibited.
+  - `/munyutto-manin-densha/` has a disabled App Store link. When enabling it,
+    update the script checksum in both this validator and PRJ-036's site checks.
+- Sharebar's receiver (`/sharebar/s.html`) has no loader.
 - `content_group` identifies the app, or `App directory` for the root pages.
 - `app_store_click` records a public App Store app ID and canonical destination.
   This is a link click, not a confirmed app download or purchase.
@@ -45,7 +56,7 @@ Apps — landing / privacy / support pages
   `scripts/validate-analytics.mjs` and `/privacy.html`: CommandDesk
   `AI秘書/2_areas/published-sites/key115-root/site/`. Do not edit them here;
   deploy with that folder's `deploy/apply.sh`.
-- Website disclosure: `/privacy.html`; app policies also link to it.
+- Website disclosure: `/privacy.html`. App policies for measured sites link to it.
 
 Validate with `node scripts/validate-analytics.mjs` (the result does not depend on
 the machine's time zone). To compare apps in GA4, use
