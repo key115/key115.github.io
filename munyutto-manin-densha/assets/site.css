@@ -1,0 +1,315 @@
+:root {
+  color-scheme: light dark;
+  --ink: #382b27;
+  --paper: #fffcf4;
+  --sky: #e2f4ed;
+  --teal: #12605c;
+  --berry: #9d3949;
+  --rail: #d5cbb9;
+  --gold: #ffcb4c;
+  --rim: #392d28;
+  --rounded: "Hiragino Maru Gothic ProN", "Yu Gothic", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #fff7e9;
+    --paper: #1d211f;
+    --sky: #203533;
+    --teal: #99e4d6;
+    --berry: #ffacb1;
+    --rail: #616961;
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: 1.25rem; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.9 "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+  line-break: strict;
+  overflow-wrap: anywhere;
+}
+.wrap { width: min(90%, 72rem); margin-inline: auto; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, .brand, .hook {
+  margin: 0;
+  font-family: var(--rounded);
+  font-weight: 900;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+h2 { font-size: clamp(1.45rem, 2.6vw, 2.1rem); }
+h3 { font-size: clamp(1.125rem, 1.75vw, 1.375rem); }
+p { margin: .75em 0 0; }
+a { color: var(--teal); text-underline-offset: .24em; font-weight: 700; }
+a[href]:hover { color: var(--berry); }
+a:focus-visible { outline: .2rem solid var(--berry); outline-offset: .22rem; }
+header nav, .brand, footer .wrap { display: flex; align-items: center; flex-wrap: wrap; }
+header nav {
+  padding-block: .7rem;
+  gap: 0 clamp(1rem, 3vw, 2.8rem);
+  font-size: clamp(.875rem, 1.45vw, 1rem);
+}
+header a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+header a[aria-current]:not(.brand), header a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--berry);
+  text-decoration-thickness: .16em;
+}
+.brand { gap: .5em; margin-right: auto; font-size: clamp(1rem, 2vw, 1.35rem); }
+footer { border-top: 1px solid var(--rail); }
+footer .wrap { gap: 0 1.5rem; padding-block: 1.8rem; font-size: .875rem; }
+footer a { padding-block: .6rem; }
+footer small { margin-left: auto; font-size: inherit; }
+
+/* ゲームのまんじゅう客と同じ、体の絵に点の目と小さな口。 */
+.bun {
+  position: relative;
+  display: block;
+  width: 2.45em;
+  aspect-ratio: 1;
+  background: url(body-cream-white.png) center / 100% 100% no-repeat;
+}
+.bun::before, .bun::after { content: ""; position: absolute; }
+.bun::before {
+  inset: 41% 25% 38%;
+  background:
+    radial-gradient(circle at 20% 50%, var(--rim) 0 10%, transparent 11%),
+    radial-gradient(circle at 80% 50%, var(--rim) 0 10%, transparent 11%);
+}
+.bun::after {
+  inset: 60% 44% 36%;
+  background: var(--rim);
+  border-radius: 1em;
+}
+.hero {
+  background: var(--sky);
+  border-block: 2px solid var(--rim);
+}
+.hero .wrap {
+  display: grid;
+  grid-template-columns: 43% 54%;
+  column-gap: 3%;
+  align-items: center;
+  padding-block: clamp(2.25rem, 5vw, 4.5rem);
+}
+.hero h1 {
+  align-self: end;
+  justify-self: start;
+  padding: 0 0 .32em;
+  color: #145753;
+  text-align: center;
+  font-family: "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+  font-size: min(9vw, 7.25rem);
+  letter-spacing: -.06em;
+  line-height: 1.1;
+  transform: rotate(-3deg);
+  -webkit-text-stroke: .065em #fffdf4;
+  paint-order: stroke fill;
+  filter: drop-shadow(0 .055em 0 #382b27);
+}
+.hero h1 span {
+  display: block;
+  color: #a63247;
+  font-size: .8em;
+}
+.invitation { align-self: start; font-size: clamp(1rem, 1.55vw, 1.15rem); }
+.invitation p { max-width: 23em; }
+.invitation .hook { margin: 0; font-size: clamp(1.08rem, 2vw, 1.58rem); }
+.boarding {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 1.35rem;
+  gap: .85rem 1.15rem;
+  font-size: .875rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+[data-appstore] {
+  display: inline-block;
+  padding: .88em 1.35em;
+  border-radius: .8rem;
+  background: var(--gold);
+  border: 2px solid var(--rim);
+  color: var(--rim);
+  font-size: 1rem;
+  text-decoration: none;
+}
+[data-appstore]:is(:hover, :focus-visible)[href] { color: var(--rim); text-decoration: underline; }
+[data-appstore][aria-disabled] {
+  border: 2px dashed #fce49b;
+  color: #ffdf87;
+  background: #322b27;
+  outline: 4px solid #322b27;
+  margin: 4px;
+}
+
+/* 駅の絵は固定比率。ゲームのタイルを車両、ホーム、客、押し板の順に重ねる。 */
+.station {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.12;
+  overflow: hidden;
+  background: linear-gradient(#b7def4 50%, #f3e9da 50%);
+  border: clamp(3px, .38vw, 6px) solid var(--rim);
+  border-radius: 15% / 17%;
+  box-shadow: 0 .55rem 0 #392d2824;
+  container-type: inline-size;
+}
+.station > *, .train > :not(img), .board img:not(:first-child) { position: absolute; }
+.train { top: 6%; left: -14%; width: 128%; }
+.doorway { inset: 33% 38% 0; overflow: hidden; background: #45342d; }
+.doorway img { position: absolute; max-width: none; width: 305%; left: -102%; bottom: 2%; }
+.sign {
+  top: 11%;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: .12em .65em;
+  border-radius: .26em;
+  font: 800 4cqw/1.5 var(--rounded);
+  letter-spacing: .08em;
+  color: var(--gold);
+  background: #302827;
+}
+.train .bun { top: 41%; width: 14%; transform: scaleY(.85); }
+.window-left { left: 17%; background-image: url(body-kinako.png); }
+.window-right { right: 17%; background-image: url(body-light-purple.png); }
+.line {
+  width: 100%;
+  height: 4%;
+  top: 66%;
+  background: radial-gradient(#fff8da 17%, transparent 19%) 0 0 / 1.8cqw 50% #ecb628;
+}
+.station > .bun { bottom: 10%; width: 34%; }
+.station .green { left: 2%; background-image: url(body-yomogi.png); }
+.station .yellow { right: 2%; background-image: url(body-egg.png); }
+.station .white { left: 33%; bottom: 9%; }
+.white::before {
+  inset: 0;
+  background:
+    url(guest-cap.png) center 0 / 43% auto no-repeat,
+    radial-gradient(circle at 35% 51%, var(--rim) 0 4%, transparent 4.5%),
+    radial-gradient(circle at 65% 51%, var(--rim) 0 4%, transparent 4.5%);
+}
+.board { left: 20%; bottom: 7%; width: 60%; transform: rotate(-4deg); }
+.board img:first-child { width: 100%; }
+.board img:not(:first-child) { top: 21%; left: 7%; width: 18%; }
+.board img:last-child { left: auto; right: 7%; transform: scaleX(-1); }
+
+/* 遊び方の番号は、おしくら線の停車駅のように縦に結ぶ。 */
+.play, .finish {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 7%;
+  padding-block: clamp(3rem, 7vw, 6rem);
+}
+.play h2 { display: flex; align-items: center; gap: .4em; font-size: clamp(1.85rem, 3.1vw, 2.6rem); }
+.play h2 img { width: 1.4em; }
+.route { margin: 1.75rem 0 0; padding: 0; list-style: none; counter-reset: stops; }
+.route li { position: relative; padding: 0 0 2rem 3.35rem; counter-increment: stops; }
+.route li:last-child { padding-bottom: 0; }
+.route li::before {
+  content: counter(stops);
+  position: absolute;
+  left: 0;
+  top: -.15rem;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  aspect-ratio: 1;
+  background: var(--gold);
+  border: 2px solid var(--rim);
+  color: var(--rim);
+  border-radius: 50%;
+  font-weight: 900;
+}
+.route li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: calc(2.1rem + 4px);
+  bottom: .15rem;
+  left: 1.125rem;
+  width: 4px;
+  background: var(--teal);
+}
+.route p { margin-top: .5rem; }
+.scene {
+  width: 100%;
+  border: 3px solid var(--rim);
+  border-radius: 1.65rem;
+  object-fit: cover;
+}
+.push { grid-area: 1 / 1; aspect-ratio: .93; object-position: 50% 40%; }
+.finish { border-top: 2px dashed var(--rail); }
+.departure { aspect-ratio: 1.6; object-position: 50% 30%; }
+
+/* サポート、ポリシー */
+.information {
+  display: grid;
+  grid-template-columns: minmax(16rem, 31%) minmax(0, 40rem);
+  justify-content: space-between;
+  gap: 3rem;
+  padding-block: clamp(2rem, 6vw, 5rem);
+  max-width: 66rem;
+}
+.directory { align-self: start; }
+.directory h1 { font-size: clamp(2rem, 3.65vw, 2.8rem); }
+.directory nav { display: grid; justify-items: start; margin-top: 1.25rem; }
+.directory a { padding-block: .4rem; }
+.directory .bun { width: 6rem; margin-top: 2rem; background-image: url(body-yomogi.png); }
+.directory::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 4rem;
+  margin: -5rem 0 0 6rem;
+  background: url(raised-hand.png) center / contain no-repeat;
+}
+.sections > :first-child { margin-top: 0; }
+.sections section:not(:first-child) { border-top: 2px dashed var(--rail); padding-top: 2.25rem; margin-top: 2.25rem; }
+.sections h2 { color: var(--teal); font-size: clamp(1.35rem, 2.35vw, 1.75rem); }
+.sections h3, dt { margin-top: 1.35rem; font-weight: 800; }
+.sections h3 { font-size: 1.15rem; }
+dd { margin: .3rem 0 0; }
+.email { display: inline-block; padding-block: .4rem; font-size: clamp(1rem, 2.25vw, 1.3rem); }
+@media (max-width: 48rem) {
+  .hero .wrap, .play, .finish, .information { grid-template-columns: 1fr; gap: 1.65rem; }
+  .hero .wrap { max-width: 32rem; padding-block: 1.5rem 2rem; }
+  .hero h1 { justify-self: center; font-size: clamp(3rem, 15vw, 5rem); padding-bottom: 0; }
+  .station { grid-area: auto; }
+  .invitation { text-align: center; }
+  .invitation p { margin-inline: auto; }
+  .invitation .hook { font-size: clamp(1.1rem, 5vw, 1.5rem); }
+  .boarding { justify-content: center; }
+  .boarding span { text-align: left; }
+  .play, .finish, .information { max-width: 34rem; }
+  .push { grid-area: auto; }
+  .directory nav { display: flex; flex-wrap: wrap; gap: 0 1rem; font-size: .9rem; }
+  .directory .bun, .directory::after { display: none; }
+  .directory { padding-bottom: 1.3rem; border-bottom: 2px dashed var(--rail); }
+  footer small { width: 100%; margin-top: 1rem; }
+}
+@media (max-width: 38rem) {
+  header nav { justify-content: space-evenly; padding-block: .3rem 0; }
+  .brand { width: 100%; justify-content: center; }
+  header a:not(.brand) { font-size: .875rem; }
+  footer .wrap { display: grid; grid-template-columns: auto 1fr; column-gap: .9rem; }
+  footer small { grid-column: 1 / -1; }
+}
+@media (max-width: 23rem) {
+  .boarding span br { display: none; }
+  .boarding span { word-spacing: .5em; }
+}

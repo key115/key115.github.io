@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>むにゅっと満員電車｜押し板でぎゅっと！通勤ラッシュの暇つぶしゲーム</title>
+  <meta name="description" content="乗客はみんな、もちもちのまんじゅう。指をすべらせて押し板を動かし、発車ベルまでに電車へ。ぎゅうぎゅうの車内から、ドアまでむにゅっ。">
+  <link rel="icon" href="assets/glove.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/site.js"></script>
+</head>
+<body>
+  <header>
+    <nav class="wrap" aria-label="メイン">
+      <a class="brand" href="index.html" aria-current="page">
+        <span class="bun" aria-hidden="true"></span>むにゅっと満員電車
+      </a>
+      <a href="index.html#play">遊び方</a>
+      <a href="support.html">サポート</a>
+      <a href="privacy.html">プライバシー</a>
+    </nav>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <h1><span>むにゅっと</span>満員電車</h1>
+        <div class="station" role="img" aria-label="おしくら線の車内はぎゅうぎゅう。白手袋で持つ押し板の向こうに、すまし顔のまんじゅう客が並ぶホーム">
+          <div class="train" aria-hidden="true">
+            <img src="assets/lead-car.png" width="1080" height="432" alt="" fetchpriority="high">
+            <div class="doorway"><img src="assets/crowd-strip.png" width="816" height="162" alt=""></div>
+            <span class="sign">おしくら線</span>
+            <span class="bun window-left"></span>
+            <span class="bun window-right"></span>
+          </div>
+          <div class="line" aria-hidden="true"></div>
+          <span class="bun green" aria-hidden="true"></span>
+          <span class="bun yellow" aria-hidden="true"></span>
+          <span class="bun white" aria-hidden="true"></span>
+          <div class="board" aria-hidden="true">
+            <img src="assets/board.png" width="336" height="64" alt="">
+            <img src="assets/glove.png" width="84" height="104" alt="">
+            <img src="assets/glove.png" width="84" height="104" alt="">
+          </div>
+        </div>
+        <div class="invitation">
+          <p class="hook">もう満員。あと一列、入るかな？</p>
+          <p>白手袋で持つ押し板で、まんじゅう客を電車へ。ぎゅっと詰まれば、ドアまでむにゅっ。</p>
+          <div class="boarding">
+            <a data-appstore role="link" aria-disabled="true">App Store 配信準備中</a>
+            <span>iPhone用 <br>iOS 17.0以上</span>
+          </div>
+          <p>遊び方と対応環境は、初回配信版の予定仕様です。</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="play wrap" id="play" aria-labelledby="how">
+      <div class="guide">
+        <h2 id="how"><img src="assets/pointing.png" width="88" height="112" alt="">遊び方</h2>
+        <ol class="route">
+          <li>
+            <h3>指をすべらせて、むにゅっ。</h3>
+            <p>タイトルの出発ボタンをタップ。まんじゅう客の上からドアへ指をすべらせると、押し板が列をまとめて押してくれます。</p>
+          </li>
+          <li>
+            <h3>手が上がったら、お先にどうぞ。</h3>
+            <p>窓に手が見えたら、降りるお客さんの合図。ドアの前を空けて、通り過ぎたところで列を寄せましょう。</p>
+          </li>
+          <li>
+            <h3>次の電車を待つ人も乗せる？</h3>
+            <p>囲みの中のお客さんまで乗せて成功すると、得点の倍率が上がり、駅に金の二重丸がつきます。ベルが鳴ったら、黄色い線の外からはもう乗れません。</p>
+          </li>
+        </ol>
+      </div>
+      <img class="scene push" src="assets/push.png" width="1206" height="2622" alt="ゲーム画面。押し板を斜めに向け、まんじゅう客を車内へ押しているところ">
+    </section>
+
+    <section class="finish wrap" aria-labelledby="departure">
+      <div>
+        <h2 id="departure">ドアが閉まって、<wbr>むにゅっ。</h2>
+        <p>中からドアがふっくら膨らんでも、窓にはすまし顔。せいろ台から7駅をさばいて、終点のおしくら中央を目指そう。</p>
+        <p>完走すると、時刻表にもっと混み合う便が登場。朝6時の始発から、ラッシュの真っただ中へ。</p>
+      </div>
+      <img class="scene departure" src="assets/departure.png" width="1206" height="2622" loading="lazy" alt="発車のゲーム画面。閉まったドアが車内からむにゅっと膨らみ、窓にはまんじゅう客の顔">
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a href="index.html">ゲーム紹介</a>
+      <a href="support.html">サポート</a>
+      <a href="support.html#credits">クレジット</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <small>© Kei Oikawa</small>
+    </div>
+  </footer>
+</body>
+</html>
