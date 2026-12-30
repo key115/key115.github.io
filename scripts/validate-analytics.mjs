@@ -25,7 +25,7 @@ const untrackedSites = [
   {
     folder: 'munyutto-manin-densha',
     cta: '<script defer src="assets/site.js"></script>',
-    sha256: 'c3a3f9151d9cb1c699925a94b88f9da5f07d15707dd3d016fcd14d916b9a4c15'
+    sha256: '9329ce2fc853f46ea5c143c3ac4508264648dda333d378657bde0ef7907619f6'
   },
   {
     folder: 'hikiyose-zombie',

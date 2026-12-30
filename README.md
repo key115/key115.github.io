@@ -16,8 +16,8 @@ Apps — landing / privacy / support pages
   against its own checksum.
   - `/hikiyose-zombie/` has a live App Store link. The three pages must use
     their own canonical URLs. Additional HTML files are prohibited.
-  - `/munyutto-manin-densha/` has a disabled App Store link. When enabling it,
-    update the script checksum in both this validator and PRJ-036's site checks.
+  - `/munyutto-manin-densha/` has a live App Store link. When changing its
+    script, update the checksum in both this validator and PRJ-036's site checks.
 - Sharebar's receiver (`/sharebar/s.html`) has no loader.
 - `content_group` identifies the app, or `App directory` for the root pages.
 - `app_store_click` records a public App Store app ID and canonical destination.
